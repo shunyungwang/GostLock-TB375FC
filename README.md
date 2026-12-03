@@ -16,6 +16,31 @@ If Shizuku is enabled, start it with ADB before running LSPrivilege. Tap LSPrivi
 
 Any root manager that ships `libksud.so` or `libapd.so` provides `ksud`/`apd` for module loading. The built-in list (KernelSU, SukiSU Ultra, ReSukiSU, BakaSU, KowSU, APatch) is auto-detected, and other managers can be picked in **Settings → Root manager**. Without `ksud`/`apd`, W1/W2 still grant uid 0 but no module is loaded.
 
+## Test environment and test items
+
+This fork is developed and gated on one rig: a Lenovo Xiaoxin Pad Pro 12.7 (`TB375FC`) cross-flashed
+with `TB373FU` international firmware, rooted with KernelSU v3.3.1 in LKM mode, with Shizuku-Next
+v14.0.42 (`moe.shizuku.privileged.api`) as the shell entry. The built-in profile
+`6.1.138-android14-11-g151cf2b6bfbe-ab13719792` covers exactly that kernel.
+
+| # | Test item | How | Passes when |
+|---|---|---|---|
+| T1 | Kernel release matches | `adb shell uname -r` | prints `6.1.138-android14-11-g151cf2b6bfbe-ab13719792` |
+| T2 | Built-in profile is selected | Kernel card in the app, or the environment probe | the card shows that release and `index.conf` lists it |
+| T3 | Environment preflight | `bash tools/device-gate/probe-env.sh` | 0 mismatches, exit code 0 |
+| T4 | Shizuku shell entry | Start Shizuku-Next through ADB, grant access, enable **Run via Shizuku** | the server runs as shell, and the log skips W3 |
+| T5 | Route hit and write verification | One cold-device run with a single route | `route_done status=0 clean=1/1` |
+| T6 | uid 0 handoff | The same run | `child is root!`, `exploit complete`, `KernelSU ready` |
+| T7 | Stability | Repeat the run on a cold device and record the count | no kernel panic; a panic follows `KERNEL-PANIC-01` |
+| T8 | Evidence | Read `Download/lsprivilege-debug-log/<time>/` | `*.log.txt` plus the `profile.conf` and `profile.bin` that were used |
+
+Start the Shizuku server through ADB, not in its root mode or on boot: a root-started server already
+holds uid 0, and the run can no longer be attributed to the route.
+
+No device gate record exists for this rig yet. A run counts only when archived in the
+`docs/analysis/device-gates/` format. Setup details are in the
+[device test environment](docs/development/device-test-environment.md).
+
 ## Add a kernel profile
 
 You can import a profile without rebuilding the app:
