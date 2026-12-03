@@ -64,6 +64,7 @@ build/extract/release/lsprivilege-extract OTA.zip --format conf --out profile.co
 ## 参考
 
 - [Profile 结构](docs/kernel_profiles/PROFILE_SCHEMA_ZH.md)与[执行默认值](docs/kernel_profiles/defaults_ZH.md)
+- [设备测试环境：TB375FC 刷 TB373FU 固件](docs/development/device-test-environment_ZH.md)
 - [原生核心](src/core/README_ZH.md)
 - [新增组件](docs/development/adding-a-component_ZH.md)、[工程规范](docs/development/engineering-standards_ZH.md)和[文档规范](docs/development/documentation-standards_ZH.md)
 

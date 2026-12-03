@@ -64,6 +64,7 @@ Import `profile.conf` in the app. Omit `--xbl-config` if you do not have that im
 ## Reference
 
 - [Profile schema](docs/kernel_profiles/PROFILE_SCHEMA.md) and [execution defaults](docs/kernel_profiles/defaults.md)
+- [Device test environment: TB375FC with TB373FU firmware](docs/development/device-test-environment.md)
 - [Native core](src/core/README.md)
 - [Add a component](docs/development/adding-a-component.md), [engineering rules](docs/development/engineering-standards.md), and [writing rules](docs/development/documentation-standards.md)
 
