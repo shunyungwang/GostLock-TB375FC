@@ -35,6 +35,8 @@ Shizuku 請用 ADB 啟動，不要用它的 root 模式或開機自啟：root �
 
 這套環境目前還沒有真機門禁記錄；只有依 `docs/analysis/device-gates/` 格式歸檔的執行才算數。完整設定步驟見[裝置測試環境](docs/development/device-test-environment_ZH.md)。
 
+APK 掛在 [v1.2-tb375fc release](https://github.com/shunyungwang/GostLock-TB375FC/releases/tag/v1.2-tb375fc)（debug 簽章）。
+
 ## 新增內核 profile
 
 無需重新打包 App 即可匯入 profile：

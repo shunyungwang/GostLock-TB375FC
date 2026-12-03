@@ -41,6 +41,8 @@ No device gate record exists for this rig yet. A run counts only when archived i
 `docs/analysis/device-gates/` format. Setup details are in the
 [device test environment](docs/development/device-test-environment.md).
 
+The debug APK for this rig is attached to the [v1.2-tb375fc release](https://github.com/shunyungwang/GostLock-TB375FC/releases/tag/v1.2-tb375fc).
+
 ## Add a kernel profile
 
 You can import a profile without rebuilding the app:
