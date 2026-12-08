@@ -19,3 +19,6 @@ target/
 /.codex/
 /src/.codex/config.toml
 /lsprivilege *
+# firmware images used for local profile extraction
+/boot.img
+/*.img

@@ -20,6 +20,12 @@ LSPrivilege 是一款面向 Android 的模組化內核臨時提權工具，用�
 
 本分支的開發與門禁只在一套環境上進行：Lenovo Xiaoxin Pad Pro 12.7（`TB375FC`）刷入 `TB373FU` 國際版韌體，以 KernelSU v3.3.1 的 LKM 模式取得 root，並以 Shizuku-Next v14.0.42（`moe.shizuku.privileged.api`）作為 shell 入口。內建 profile `6.1.138-android14-11-g151cf2b6bfbe-ab13719792` 正好對應這個內核。
 
+> **這台目前跑在不支援的內核上。** 系統更新把裝置帶到
+> `6.1.172-android14-11-g1c369adfa332-ab16037590`，該版已合入 rtmutex UAF 修補
+> （`remove_waiter()` 不再讀 `current`）。缺少的原語無法用 profile 補回，提取器對這個映像也以
+> 退出碼 `6` 拒絕，因此本 fork 不支援它。下方測試項目描述的是最後一個受支援的內核；分析輸出已
+> 保存在[已知被修補的內核](docs/kernel_profiles/UNSUPPORTED_KERNELS_ZH.md)。
+
 | # | 測試項目 | 做法 | 通過判據 |
 |---|---|---|---|
 | T1 | 內核版本匹配 | `adb shell uname -r` | 輸出 `6.1.138-android14-11-g151cf2b6bfbe-ab13719792` |

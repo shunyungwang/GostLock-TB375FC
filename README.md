@@ -23,6 +23,13 @@ with `TB373FU` international firmware, rooted with KernelSU v3.3.1 in LKM mode, 
 v14.0.42 (`moe.shizuku.privileged.api`) as the shell entry. The built-in profile
 `6.1.138-android14-11-g151cf2b6bfbe-ab13719792` covers exactly that kernel.
 
+> **This rig is currently on an unsupported kernel.** A system update moved the device to
+> `6.1.172-android14-11-g1c369adfa332-ab16037590`, which ships the rtmutex UAF fix
+> (`remove_waiter()` no longer reads `current`). No profile can restore the missing primitive,
+> and the extractor refuses that image with exit code `6`, so this fork does not support it. The
+> items below describe the last supported kernel; the analysis output is archived in
+> [kernels known to be patched](docs/kernel_profiles/UNSUPPORTED_KERNELS.md).
+
 | # | Test item | How | Passes when |
 |---|---|---|---|
 | T1 | Kernel release matches | `adb shell uname -r` | prints `6.1.138-android14-11-g151cf2b6bfbe-ab13719792` |

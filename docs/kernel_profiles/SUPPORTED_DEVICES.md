@@ -25,6 +25,12 @@ Sorted by kernel version (major.minor.patch), ascending. Rows with the same vers
 - `6.1.134` used to come before `6.1.115`; it now comes after `6.1.118`.
 - `6.1.138-...g51f8c580613d` used to sit in the middle of the `6.1.145` rows; it is back after the other `6.1.138` rows.
 
+Kernels carrying the fix for the exploit primitive are not listed at all, because they
+cannot be supported: see [UNSUPPORTED_KERNELS.md](UNSUPPORTED_KERNELS.md) for the current
+list and its evidence. As of the December 2026 `TB373FU` update that is
+`6.1.172-android14-11-g1c369adfa332-ab16037590` on the Lenovo Xiaoxin Pad Pro 12.7
+(`TB375FC`), where `remove_waiter()` no longer reads `current`.
+
 | Kernel                                                 | Devices                                                          |
 |--------------------------------------------------------|------------------------------------------------------------------|
 | `5.10.236-android12-9-00014-gb97c62c4e7d1`             | Sony Xperia 5 IV (SO-54C / PDX-224)                              |
