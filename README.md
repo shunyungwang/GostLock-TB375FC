@@ -4,6 +4,13 @@
 
 LSPrivilege is a modular Android kernel privilege-escalation app for gaining temporary root on supported kernels and loading root managers such as KernelSU or APatch. It is designed to support multiple exploit backends rather than targeting a single vulnerability (currently shipping CVE-2026-43499, with additional backends planned).
 
+> **Not supported on the latest firmware.** The newest kernel this device receives,
+> `6.1.172-android14-11-g1c369adfa332-ab16037590`, already carries the rtmutex UAF fix, so this
+> method does not work on it and no profile can change that. The fork supports the kernel described
+> under [test environment](#test-environment-and-test-items) below; the analysis output and the
+> list of patched kernels are in
+> [kernels known to be patched](docs/kernel_profiles/UNSUPPORTED_KERNELS.md).
+
 ## Use the app
 
 1. Install a root manager APK from [KernelSU](https://github.com/tiann/KernelSU), [SukiSU Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra), [BakaSU/ReSukiSU](https://github.com/Baka-SU/BakaSU), [KowSU](https://github.com/KOWX712/KernelSU), or [APatch](https://github.com/bmax121/APatch).

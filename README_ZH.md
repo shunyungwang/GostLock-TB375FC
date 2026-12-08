@@ -4,6 +4,11 @@
 
 LSPrivilege 是一款面向 Android 的模組化內核臨時提權工具，用於在支援的內核上取得臨時 root 並載入 KernelSU、APatch 等 root 管理器。專案設計為支援多個漏洞利用後端，而非僅針對單一漏洞（目前已內建 CVE-2026-43499，後續將接入更多後端）。
 
+> **最新版韌體不支援此方式。** 這台裝置目前收到的最新內核
+> `6.1.172-android14-11-g1c369adfa332-ab16037590` 已包含 rtmutex UAF 修補，因此這個方法在該版本上
+> 無效，任何 profile 都改變不了這件事。本 fork 支援的是下方[測試環境](#測試環境與測試項目)所列的內核；
+> 分析輸出與已修補內核清單見[已知被修補的內核](docs/kernel_profiles/UNSUPPORTED_KERNELS_ZH.md)。
+
 ## 使用
 
 1. 從 [KernelSU](https://github.com/tiann/KernelSU)、[SukiSU Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra)、[BakaSU/ReSukiSU](https://github.com/Baka-SU/BakaSU)、[KowSU](https://github.com/KOWX712/KernelSU) 或 [APatch](https://github.com/bmax121/APatch) 下載並安裝管理器 APK。
